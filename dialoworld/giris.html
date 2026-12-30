@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="DialoWorld tanıtımı: Lumi, Lexi, Nino, Kiki ve Yuki’nin adasında Türkçe yönlendirmeli İngilizce pratiği.">
+<meta name="theme-color" content="#062f35">
+<title>DialoWorld’e hoş geldin • DialoPal</title>
+<link rel="preload" as="image" href="img/01.webp">
+<link rel="preload" as="image" href="animations/lumi.webp">
+<link rel="stylesheet" href="giris.css">
+</head>
+<body class="loading">
+<a class="skip" href="./">Tanıtımı geç, adaya gir</a>
+
+<div class="loader" aria-hidden="true">
+  <div class="curtain top"></div><div class="curtain bottom"></div>
+  <div class="loader-in">
+    <img src="img/m2.webp" alt="" class="loader-pal">
+    <p class="loader-word">Dialo<i>World</i></p>
+    <p class="loader-count"><span id="pct">0</span>%</p>
+    <div class="loader-bar"><b id="bar"></b></div>
+  </div>
+</div>
+
+<canvas id="motes" aria-hidden="true"></canvas>
+<div class="progress" aria-hidden="true"><b id="prog"></b></div>
+
+<header class="top">
+  <a class="logo" href="./" aria-label="DialoWorld adasına gir"><img src="img/m2.webp" alt="">Dialo<i>World</i></a>
+  <nav class="chapters" aria-label="Tanıtım bölümleri">
+    <a href="#ada">Ada</a><a href="#zaman">Zaman</a><a href="#karakterler">Karakterler</a><a href="#yol">Yol</a><a href="#macera">Macera</a>
+  </nav>
+  <button class="sound" type="button" aria-pressed="false" id="sound"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sound-label">Ses kapalı</span></button>
+  <a class="enter-mini magnet" href="./">Adaya gir <span aria-hidden="true">→</span></a>
+</header>
+
+<main>
+  <!-- 1 · Oyuncak harfler, yörüngedeki rehberler ve adaya açılan kapı -->
+  <section class="chapter hero" id="ada" data-len="3.4" data-tone="#8fdbe0">
+    <div class="stage">
+      <div class="h-sky" aria-hidden="true"><i class="sun"></i></div>
+      <div class="clouds far" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="portal" aria-hidden="true"><div class="portal-in"><img src="img/01.webp" alt=""></div><i class="ring r1"></i><i class="ring r2"></i></div>
+      <div class="pals" id="pals">
+        <button type="button" class="pal" data-i="0" aria-label="Lumi selam versin"><img src="animations/lumi.webp" alt=""><span class="say" aria-live="polite"></span></button>
+        <button type="button" class="pal" data-i="1" aria-label="Lexi selam versin"><img src="animations/lexi.webp" alt=""><span class="say" aria-live="polite"></span></button>
+        <button type="button" class="pal" data-i="2" aria-label="Nino selam versin"><img src="animations/nino.webp" alt=""><span class="say" aria-live="polite"></span></button>
+        <button type="button" class="pal" data-i="3" aria-label="Kiki selam versin"><img src="animations/kiki.webp" alt=""><span class="say" aria-live="polite"></span></button>
+        <button type="button" class="pal" data-i="4" aria-label="Yuki selam versin"><img src="animations/yuki.webp" alt=""><span class="say" aria-live="polite"></span></button>
+      </div>
+      <h1 class="toy" aria-label="DialoWorld">
+        <span class="toy-row" aria-hidden="true" id="row1"></span>
+        <span class="toy-row" aria-hidden="true" id="row2"></span>
+      </h1>
+      <div class="hero-copy">
+        <p class="tagline">Beş rehber, bir ada, <em>bir sürü</em> macera.</p>
+        <p class="hunt" id="hunt" role="status"><span class="hunt-label">Harf avı</span> <b id="huntN">0</b>/10 <span class="hunt-tip">· harflere dokun, klavyeden yaz ya da tutup fırlat</span></p>
+      </div>
+      <div class="clouds near" aria-hidden="true"><i class="l"></i><i class="r"></i></div>
+      <div class="hero-after">
+        <p class="eyebrow">Yüzen ada</p>
+        <h2>Her yapı bir <em>pratik</em> alanı.</h2>
+        <p>Lumi’nin evinden Yuki’nin havalimanına beş yer; her birinde Türkçe yönlendirmeyle İngilizce dinler, konuşur ve yazarsın.</p>
+      </div>
+      <div class="scrollcue" aria-hidden="true"><span>Kaydır, adaya dal</span><i></i></div>
+    </div>
+  </section>
+
+  
+<!-- 2 · Üç zaman -->
+  <section class="chapter time" id="zaman" data-len="3.4" data-tone="#0b3a4a">
+    <div class="stage">
+      <div class="sky">
+        <img src="img/01.webp" alt="" class="t0">
+        <img src="img/02.webp" alt="" class="t1">
+        <img src="img/03.webp" alt="" class="t2">
+      </div>
+      <div class="sky-shade"></div>
+      <svg class="arc" viewBox="0 0 1000 420" aria-hidden="true">
+        <path id="arcpath" d="M60 400 Q500 -40 940 400" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="2" stroke-dasharray="4 10"/>
+        <circle id="orb" r="26" cx="60" cy="400"/>
+      </svg>
+      <div class="clock" aria-hidden="true"><span id="clockH">06</span><b>:</b><span id="clockM">00</span></div>
+      <div class="time-copy">
+        <p class="eyebrow">Bir ada, üç zaman</p>
+        <h2><span class="swap" id="timeWord">Gündüz</span></h2>
+        <p id="timeText">Ada senin saatinle yaşar. Sabah ışığı, gün batımı ve gece; her yer üç ayrı sahneyle çizildi.</p>
+        <ol class="time-steps" aria-label="Zaman dilimleri">
+          <li>06.00–17.59 · Gündüz</li><li>18.00–20.59 · Gün batımı</li><li>21.00–05.59 · Gece</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · Beş rehber -->
+  <section class="chapter cast" id="karakterler" data-len="6.5" data-tone="#0e5c55">
+    <div class="stage">
+      <div class="cast-room" aria-hidden="true"></div>
+      <div class="giant" aria-hidden="true"><span id="giantName">LUMI</span></div>
+      <div class="pal-wrap" aria-hidden="true">
+        <div class="halo"></div>
+        <div class="orbit" id="orbit"></div>
+        <img id="pal" src="img/m2.webp" alt="">
+      </div>
+      <div class="cast-copy" aria-live="off">
+        <p class="eyebrow"><span id="castNum">01</span> / 05 · <span id="castRoom">Lumi’nin Evi</span></p>
+        <h2 id="castName">Lumi</h2>
+        <p id="castText"></p>
+        <ul class="tags" id="castTags"></ul>
+      </div>
+      <div class="cast-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <ol class="sr-only">
+        <li>Lumi, Lumi’nin Evi: gelişim aynası, günlük, posta, takvim ve kupalar.</li>
+        <li>Lexi, Lexi’nin Kütüphanesi: hikâye, yazma, kelime oyunu, akıllı tekrar ve kartlar.</li>
+        <li>Nino, Nino’nun Stüdyosu: mikrofon, dinleme, sesli hikâye, kayıt ve ses testi.</li>
+        <li>Kiki, Kiki’nin Kafesi: menü, kahve, sipariş, telefon ve ödeme.</li>
+        <li>Yuki, Yuki’nin Havalimanı: valiz, pasaport, bilet, pusula ve dünya.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 4 · Öğrenme yolu (yatay kayan) -->
+  <section class="chapter path" id="yol" data-len="4" data-tone="#f4ead8">
+    <div class="stage">
+      <div class="path-head">
+        <p class="eyebrow">Öğrenme yolu</p>
+        <h2>Dört adım, <em>altı</em> seviye.</h2>
+      </div>
+      <div class="track" id="track">
+        <article class="step"><span class="num">01</span><img src="img/o11.webp" alt=""><h3>Dinle</h3><p>Kısa sahneyi dinle; hızı 0,75× ile 1,5× arasında ayarla, metni istersen aç.</p></article>
+        <article class="step"><span class="num">02</span><img src="img/o10.webp" alt=""><h3>Konuş</h3><p>Rehberle sohbet et, örnek yanıtları dene, kendi cümleni kur.</p></article>
+        <article class="step"><span class="num">03</span><img src="img/o1.webp" alt=""><h3>Yaz</h3><p>Boşluk doldur, dikte yaz; büyük harf ve noktalama farkını görerek düzelt.</p></article>
+        <article class="step"><span class="num">04</span><img src="img/o8.webp" alt=""><h3>Tekrarla</h3><p>Akıllı tekrar, kelime defteri ve eşleştirme oyunuyla kalıcı hâle getir.</p></article>
+        <article class="step ladder">
+          <span class="num">A1→C2</span>
+          <div class="rungs" aria-label="Seviyeler A1, A2, B1, B2, C1, C2"><b>A1</b><b>A2</b><b>B1</b><b>B2</b><b>C1</b><b>C2</b></div>
+          <p><strong id="statLessons">72</strong> örnek ders · <strong>48</strong> kelime · <strong>18</strong> ünite · seviye taraması</p>
+          <p class="fine">Örnek ders setidir; resmî yeterlilik sınavı ya da tam müfredat değildir.</p>
+        </article>
+      </div>
+      <div class="path-line" aria-hidden="true"><b id="pathFill"></b></div>
+    </div>
+  </section>
+
+  <!-- 5 · Macera kapıları (3B halka) -->
+  <section class="chapter quest" id="macera" data-len="3.6" data-tone="#1d1633">
+    <div class="stage">
+      <div class="quest-copy">
+        <p class="eyebrow">Macera</p>
+        <h2>Her kapının ardında <em>bir soru</em>.</h2>
+        <p id="questText">Gizemli Orman: köprüden geçmek için doğru fiili bul.</p>
+      </div>
+      <div class="ring-wrap" aria-hidden="true">
+        <div class="ring" id="ring">
+          <figure><img src="img/a0.webp" alt=""><figcaption>Gizemli Orman</figcaption></figure>
+          <figure><img src="img/a1.webp" alt=""><figcaption>Antik Tapınak</figcaption></figure>
+          <figure><img src="img/a2.webp" alt=""><figcaption>Kayıp Şehir</figcaption></figure>
+          <figure><img src="img/a3.webp" alt=""><figcaption>Gizli Mağara</figcaption></figure>
+        </div>
+      </div>
+      <ul class="sr-only"><li>Gizemli Orman</li><li>Antik Tapınak</li><li>Kayıp Şehir</li><li>Gizli Mağara</li></ul>
+    </div>
+  </section>
+
+  <!-- 6 · Giriş -->
+  <section class="final" id="gir">
+    <div class="final-bg" aria-hidden="true"><img src="img/03.webp" alt=""></div>
+    <div class="final-pals" aria-hidden="true">
+      <img src="img/m2.webp" alt=""><img src="img/m1.webp" alt=""><img src="img/m0.webp" alt=""><img src="img/m3.webp" alt=""><img src="img/m4.webp" alt="">
+    </div>
+    <div class="final-copy">
+      <p class="eyebrow">Hazırsan</p>
+      <h2>Adaya <em>adım at.</em></h2>
+      <div class="final-actions">
+        <a class="enter magnet" href="./"><span>Adaya gir</span><i aria-hidden="true">→</i></a>
+        <button class="ghost" type="button" id="replay">Tanıtımı baştan izle</button>
+      </div>
+      <p class="fine">İlerlemen DialoPal hesabınla saklanır. Bu sayfa yalnızca tanıtımdır; ses sen açmadıkça çalmaz.</p>
+    </div>
+  </section>
+</main>
+
+<script src="js/giris.js"></script>
+</body>
+</html>

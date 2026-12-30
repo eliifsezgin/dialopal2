@@ -1,0 +1,254 @@
+[
+ {
+  "name": "Düz yol: üç ayrı tur",
+  "turns": [
+   "A cheese sandwich, please.",
+   "Just water, please.",
+   "To go, please."
+  ],
+  "expect": {
+   "slots": {
+    "item": "cheese sandwich",
+    "drink": "water",
+    "service": "togo"
+   },
+   "kinds": [
+    "info",
+    "info",
+    "info"
+   ],
+   "ask": "done",
+   "complete": true
+  }
+ },
+ {
+  "name": "Tek cümlede üç bilgi",
+  "turns": [
+   "Can I have a cheese sandwich and water to go?"
+  ],
+  "expect": {
+   "slots": {
+    "item": "cheese sandwich",
+    "drink": "water",
+    "service": "togo"
+   },
+   "kinds": [
+    "info"
+   ],
+   "ask": "done",
+   "complete": true
+  }
+ },
+ {
+  "name": "Tekrar isteği sırayı tüketmez",
+  "turns": [
+   "Could you repeat that?",
+   "A muffin, please.",
+   "No, thanks.",
+   "To go, please."
+  ],
+  "expect": {
+   "slots": {
+    "item": "muffin",
+    "drink": "none",
+    "service": "togo"
+   },
+   "kinds": [
+    "repeat",
+    "info",
+    "info",
+    "info"
+   ],
+   "ask": "done",
+   "complete": true
+  }
+ },
+ {
+  "name": "Belirsiz sandviç açıklama ister",
+  "turns": [
+   "A sandwich, please.",
+   "Tuna sandwich.",
+   "Coffee.",
+   "Take away."
+  ],
+  "expect": {
+   "slots": {
+    "item": "tuna sandwich",
+    "drink": "coffee",
+    "service": "togo"
+   },
+   "kinds": [
+    "clarify",
+    "info",
+    "info",
+    "info"
+   ],
+   "ask": "done",
+   "complete": true
+  }
+ },
+ {
+  "name": "Bilmiyorum: öneri",
+  "turns": [
+   "I don't know.",
+   "Croissant please",
+   "orange juice",
+   "to go"
+  ],
+  "expect": {
+   "slots": {
+    "item": "croissant",
+    "drink": "orange juice",
+    "service": "togo"
+   },
+   "kinds": [
+    "unsure",
+    "info",
+    "info",
+    "info"
+   ],
+   "ask": "done",
+   "complete": true
+  }
+ },
+ {
+  "name": "Here seçimi kabul edilir ama hedef tamamlanmaz",
+  "turns": [
+   "A muffin please",
+   "No thanks",
+   "For here, please."
+  ],
+  "expect": {
+   "slots": {
+    "item": "muffin",
+    "drink": "none",
+    "service": "here"
+   },
+   "kinds": [
+    "info",
+    "info",
+    "info"
+   ],
+   "ask": "done",
+   "complete": false
+  }
+ },
+ {
+  "name": "Kararı değiştirme: here → to go",
+  "turns": [
+   "A muffin please",
+   "No thanks",
+   "For here, please.",
+   "Actually, can I get it to go?"
+  ],
+  "expect": {
+   "slots": {
+    "item": "muffin",
+    "drink": "none",
+    "service": "togo"
+   },
+   "kinds": [
+    "info",
+    "info",
+    "info",
+    "info"
+   ],
+   "ask": "done",
+   "complete": true
+  }
+ },
+ {
+  "name": "Olumsuzluk korunur: no tea",
+  "turns": [
+   "A croissant, please.",
+   "No tea, just water.",
+   "to go"
+  ],
+  "expect": {
+   "slots": {
+    "item": "croissant",
+    "drink": "water",
+    "service": "togo"
+   },
+   "kinds": [
+    "info",
+    "info",
+    "info"
+   ],
+   "ask": "done",
+   "complete": true
+  }
+ },
+ {
+  "name": "Yalnız içecek: tea to go + no thanks",
+  "turns": [
+   "Can I get tea to go?",
+   "No, thanks."
+  ],
+  "expect": {
+   "slots": {
+    "drink": "tea",
+    "service": "togo",
+    "item": "none"
+   },
+   "kinds": [
+    "info",
+    "info"
+   ],
+   "ask": "done",
+   "complete": true
+  }
+ },
+ {
+  "name": "Hiçbir şey sipariş edilmeden bitmez",
+  "turns": [
+   "No, thanks.",
+   "Nothing."
+  ],
+  "expect": {
+   "slots": {},
+   "kinds": [
+    "unknown",
+    "unknown"
+   ],
+   "ask": "item",
+   "complete": false
+  }
+ },
+ {
+  "name": "İlgisiz cevap ilerlemez",
+  "turns": [
+   "The weather is nice today."
+  ],
+  "expect": {
+   "slots": {},
+   "kinds": [
+    "unknown"
+   ],
+   "ask": "item",
+   "complete": false
+  }
+ },
+ {
+  "name": "Yazım çeşitleri: büyük harf ve noktalama",
+  "turns": [
+   "CHEESE SANDWICH!!!",
+   "water...",
+   "TO GO"
+  ],
+  "expect": {
+   "slots": {
+    "item": "cheese sandwich",
+    "drink": "water",
+    "service": "togo"
+   },
+   "kinds": [
+    "info",
+    "info",
+    "info"
+   ],
+   "ask": "done",
+   "complete": true
+  }
+ }
+]

@@ -1,0 +1,26 @@
+# Gizli bilgiler
+.env
+.env.*
+!.env.example
+
+# Yedekler ve sistem dosyalari
+*.zip
+*.tar
+*.log
+Thumbs.db
+desktop.ini
+.DS_Store
+.claude/
+
+# Yerel ayarlar ve veritabani
+ai_config.php
+mail_config.php
+*.sqlite
+
+# Bagimliliklar
+vendor/
+
+# Kaynak paketler, teslim dosyalari ve kayitlar
+_dialoworld_kaynak/
+_teslim/
+kayit/

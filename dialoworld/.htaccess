@@ -1,0 +1,11 @@
+# Apache (XAMPP) için: yalnızca uygulama dosyaları sunulur.
+DirectoryIndex index.php index.html
+Options -Indexes
+<FilesMatch "\.(mjs|md|txt|sqlite|sqlite3|db|ps1|log)$">
+  Require all denied
+</FilesMatch>
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^(tests|tools|docs)(/|$) - [F,L]
+  RewriteRule ^api/lib\.php$ - [F,L]
+</IfModule>

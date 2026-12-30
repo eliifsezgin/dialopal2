@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DialoWorld · Uçtan uca testler</title>
+<style>body{font:15px/1.45 'Trebuchet MS',Arial,sans-serif;color:#103e46;background:#eff8f5;margin:20px}h1{color:#073e46;margin:0 0 6px}#sum{font-size:20px;font-weight:bold}table{border-collapse:collapse;width:100%;background:#fff;margin-top:12px}td,th{border:1px solid #d4e5dc;padding:6px 8px;text-align:left;vertical-align:top}th{background:#d9f4ec}.ok td:last-child{color:#00675f;font-weight:bold}.no td:last-child{color:#a33b14;font-weight:bold}.skip td:last-child{color:#6a5a10}#wrap{overflow:auto;border:2px dashed #a6c9c5;margin-top:12px;background:#fff}iframe{border:0;display:block}</style></head>
+<body><h1>DialoWorld uçtan uca testler</h1>
+<p>Uygulama aşağıdaki çerçevede <code>?test=1</code> ile açılır; testler ayrı kayıt alanı kullanır ve sonunda bu alanı temizler. Ortam: bu tarayıcı (masaüstü motoru, ekran boyutları çerçeve genişliğiyle taklit edilir; gerçek cihaz değildir).</p>
+<p id="sum">Çalışıyor…</p>
+<table><thead><tr><th>Alan</th><th>Test</th><th>Beklenen</th><th>Görülen</th><th>Durum</th></tr></thead><tbody id="rows"></tbody></table>
+<div id="wrap"><iframe id="app" title="Test edilen uygulama"></iframe></div>
+<script src="../js/data.js"></script>
+<script>window.DW_DATA=window.DW.data</script>
+<script src="e2e.js"></script>
+</body></html>

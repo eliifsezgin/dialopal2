@@ -1,0 +1,22 @@
+[
+ {"place":"hotel","step":"h1.ask","answer":"My key card isn't working. Could I get a new one?","ok":true,"why":null},
+ {"place":"hotel","step":"h1.ask","answer":"My key card isn't working.","ok":false,"why":"group2"},
+ {"place":"hotel","step":"h1.ask","answer":"Could I get a new one?","ok":false,"why":"group0"},
+ {"place":"hotel","step":"h1.ask","answer":"The card doesn't open the door. Can you help?","ok":true,"why":null},
+ {"place":"hotel","step":"h1.ask","answer":"My key card","ok":false,"why":"group1"},
+ {"place":"hotel","step":"h2.room","answer":"Room 214.","ok":true,"why":null},
+ {"place":"hotel","step":"h2.room","answer":"two fourteen","ok":true,"why":null},
+ {"place":"hotel","step":"h2.room","answer":"It is 204","ok":false,"why":"room"},
+ {"place":"hotel","step":"h2.room","answer":"I don't remember","ok":false,"why":"unknown"},
+ {"place":"hotel","step":"h3.close","answer":0,"ok":true,"why":null},
+ {"place":"hotel","step":"h3.close","answer":1,"ok":false,"why":"choice"},
+ {"place":"metro","step":"m1.ask","answer":"Excuse me, how do I get to the museum?","ok":true,"why":null},
+ {"place":"metro","step":"m1.ask","answer":"Museum please","ok":false,"why":"group0"},
+ {"place":"metro","step":"m2.route","answer":[0,1,2],"ok":true,"why":null},
+ {"place":"metro","step":"m2.route","answer":[2,1,0],"ok":false,"why":"order"},
+ {"place":"metro","step":"m2.route","answer":[0,1],"ok":false,"why":"invalid"},
+ {"place":"metro","step":"m3.line","answer":1,"ok":false,"why":"wrongLine"},
+ {"place":"metro","step":"m4.platform","answer":"Platform two","ok":true,"why":null},
+ {"place":"metro","step":"m4.platform","answer":"platform 5","ok":false,"why":"oldPlatform"},
+ {"place":"metro","step":"m4.platform","answer":"","ok":false,"why":"empty"}
+]

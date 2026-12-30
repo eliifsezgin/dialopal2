@@ -1,0 +1,15 @@
+{
+  "name": "DialoPal",
+  "short_name": "DialoPal",
+  "description": "Gerçek insanlarla ve AI arkadaşla konuşarak İngilizce pratik yap.",
+  "lang": "tr",
+  "start_url": "dashboard.php",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F7FAFA",
+  "theme_color": "#0F766E",
+  "icons": [
+    { "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "assets/icon-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
